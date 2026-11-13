@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial Segregation by Sex in Wintering Cooper's Hawks in Victoria, British Columbia | Sam Coleman</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #27ae60;
+            --bg: #f8f9fa;
+            --text: #333;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body { font-family: var(--font-main); background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        .navbar {
+            background: var(--primary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar a { color: white; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.2s ease; }
+        .navbar a:hover { color: var(--accent); }
+        .navbar-left, .navbar-right { display: flex; gap: 1.5rem; align-items: center; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .project-header { background: white; padding: 3rem 2rem; text-align: center; border-bottom: 1px solid #eee; }
+
+        .project-header h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 0.75rem auto 0.5rem;
+            font-weight: 700;
+            max-width: 800px;
+        }
+
+        .project-header .subtitle { font-size: 1.1rem; color: #666; margin: 0 auto 1.5rem; max-width: 800px; }
+
+        .project-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; font-size: 0.85rem; color: #777; }
+
+        .project-content { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+        .project-content section { margin-bottom: 3rem; }
+
+        .project-content h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+
+        .project-content h3 { font-size: 1.1rem; color: var(--primary); margin: 1.5rem 0 0.5rem; }
+        .project-content p { font-size: 1.02rem; line-height: 1.8; margin-bottom: 1rem; }
+
+        .abstract-box {
+            background: #f0f7f4;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem 2rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+
+        .abstract-box p { font-style: italic; color: #444; margin-bottom: 0; }
+
+        .findings-list { list-style: none; padding-left: 0; }
+
+        .findings-list li {
+            padding: 0.75rem 0 0.75rem 2rem;
+            position: relative;
+            font-size: 1.02rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .findings-list li:last-child { border-bottom: none; }
+        .findings-list li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            font-size: 0.92rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .stats-table th { background: var(--primary); color: white; text-align: left; padding: 0.6rem 0.9rem; }
+        .stats-table td { padding: 0.55rem 0.9rem; border-bottom: 1px solid #eee; }
+        .stats-table tr:last-child td { border-bottom: none; }
+        .table-caption { font-size: 0.85rem; color: #666; margin-bottom: 1rem; }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            line-height: 1.55;
+            margin: 1rem 0;
+            white-space: pre;
+        }
+
+        .script-list { display: grid; gap: 1rem; }
+
+        .script-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid var(--accent);
+        }
+
+        .script-item a { color: var(--primary); font-weight: 700; text-decoration: none; font-family: 'Courier New', monospace; }
+        .script-item a:hover { color: var(--accent); }
+        .script-item p { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.6; }
+
+        .tools-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .tool-pill {
+            background: #eef2f7;
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #dbe4ef;
+        }
+
+        .links-footer {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 2rem 0;
+            border-top: 1px solid #eee;
+        }
+
+        .links-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .links-footer a:hover { background: var(--primary); color: white; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover { color: var(--accent); }
+
+        .figures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .figure-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .figure-item img {
+            width: 100%;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.2s ease;
+        }
+
+        .figure-item img:hover { transform: scale(1.02); }
+
+        .figure-caption {
+            padding: 0.85rem 1rem;
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .project-header h1 { font-size: 1.5rem; }
+            .navbar { flex-direction: column; gap: 0.5rem; }
+            .figures-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="../index.html">← Back to Portfolio</a>
+        </div>
+        <div class="navbar-right">
+            <a href="../index.html">Home</a>
+            <a href="https://github.com/sacoleman18-cloud">GitHub</a>
+            <a href="mailto:sacoleman18@gmail.com">Contact</a>
+        </div>
+    </nav>
+
+    <header class="project-header">
+        <span class="status-badge">Code &amp; Analysis</span>
+        <h1>Spatial Segregation by Sex in Wintering Cooper's Hawks in Victoria, British Columbia</h1>
+        <p class="subtitle">A marked log-Gaussian Cox process, fit with SPDE spatial fields in R-INLA and inlabru, that
+            separates the citywide male-to-female sighting ratio from where in the city the two sexes diverge.</p>
+        <div class="project-meta">
+            <span>Lead Analyst, R Code Specialist, Spatial Statistician</span>
+        </div>
+    </header>
+
+    <main class="project-content">
+
+        <a href="../index.html" class="back-link">← All Projects</a>
+
+        <section id="overview">
+            <h2>Overview</h2>
+            <div class="abstract-box">
+                <p>
+                    Georeferenced non-breeding season sightings of colour-banded Cooper's Hawks
+                    (<em>Accipiter cooperii</em>) in Victoria, BC (sex assigned from band colour: blue = male,
+                    red = female) were modeled as two sex-specific point patterns. Rather than gridding the city into
+                    cells, the analysis treats each sighting location as an event in a continuous Cox process whose
+                    intensity is driven by Gaussian random fields. A shared field describes where hawks of either sex
+                    are found, while a second "delta" field describes where the sexes depart from one another.
+                    Males were observed 5.3 times as often as females, and the model estimates the baseline ratio
+                    separately so that the delta field maps only <em>local</em> departures from it.
+                </p>
+            </div>
+            <p>
+                This page links directly to the R scripts and the posterior summary file that make up the pipeline,
+                from data cleaning through model fitting, diagnostic checks on the fitted intensities, model
+                comparison, component figures, prior sensitivity, and spatial cross-validation (still running).
+            </p>
+        </section>
+
+        <section id="findings">
+            <h2>Key Findings</h2>
+            <ul class="findings-list">
+                <li>The baseline male:female intensity ratio, exp(ρ), was 4.76 (95% CrI 3.26–6.84), consistent with
+                    the observed ratio of 5.32 (777 male vs. 146 female events).</li>
+                <li>The shared field had a spatial range of about 760 m (624–934 m), while the sex-contrast field
+                    varied over a longer range of about 1.7 km (972–3,050 m).</li>
+                <li>The area-weighted citywide mean of the sex-contrast surface was 0.086 (95% CrI −0.22 to 0.47),
+                    so the city as a whole is not credibly shifted away from the baseline ratio.</li>
+                <li>Only 0.37% of the city's area was credibly more male-biased, and 0.16% credibly more
+                    female-biased, than the baseline ratio, so evidence for fine-scale segregation by sex is
+                    limited and local.</li>
+                <li>Posterior expected counts exceeded observed counts by about 42–45% for both sexes, but the spatial
+                    pattern matches: fitted and observed counts per 600 m grid cell are rank-correlated at 0.82
+                    (males) and 0.62 (females).</li>
+                <li>Letting the sexes differ in space is strongly supported. The full model beat a constant-ratio
+                    model by 426 DIC units and a no-sex-difference model by 706, even though few individual
+                    locations are credibly segregated on their own.</li>
+                <li>Results were insensitive to the priors. Halving or doubling the prior ranges and SDs left
+                    exp(ρ) between 4.75 and 4.76, and the mapped δ surface correlated at least 0.9996 with the
+                    baseline.</li>
+                <li>Refitting with explicitly replicated events showed the count weights are not the cause of the
+                    overshoot, and a Jensen's-inequality check attributes much of it to posterior uncertainty in the
+                    log-intensity: the exponentiated mean log-intensity recovers 107% of male and 96% of female
+                    counts.</li>
+                <li>Both fitted ranges exceeded the mesh resolution limit of 600 m (twice the 300 m maximum edge),
+                    although the shared-field range (760 m) is only modestly above it.</li>
+            </ul>
+        </section>
+
+        <section id="results">
+            <h2>Posterior Summaries</h2>
+            <table class="stats-table">
+                <thead>
+                    <tr><th>Parameter</th><th>Median</th><th>95% credible interval</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>ρ (log male:female ratio)</td><td>1.56</td><td>1.18 – 1.92</td></tr>
+                    <tr><td>exp(ρ) (male:female ratio)</td><td>4.76</td><td>3.26 – 6.84</td></tr>
+                    <tr><td>μ (shared intercept, log scale)</td><td>−13.77</td><td>−14.07 – −13.49</td></tr>
+                    <tr><td>σ shared field (log-intensity SD)</td><td>1.34</td><td>1.20 – 1.51</td></tr>
+                    <tr><td>Range, shared field (m)</td><td>760</td><td>624 – 934</td></tr>
+                    <tr><td>σ delta field (log-intensity SD)</td><td>0.90</td><td>0.64 – 1.24</td></tr>
+                    <tr><td>Range, delta field (m)</td><td>1,688</td><td>972 – 3,050</td></tr>
+                </tbody>
+            </table>
+            <p class="table-caption"><strong>Table 1.</strong> Fixed-effect and SPDE hyperparameter posteriors from the
+                fitted model (source: <a href="../Files_for_COHA/Important_stats.md">Important_stats.md</a>).</p>
+
+            <table class="stats-table">
+                <thead>
+                    <tr><th>Citywide metric</th><th>Value</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Study area</td><td>88.97 km²</td></tr>
+                    <tr><td>Area-weighted mean δ, joint posterior draws (mean; 95% CrI)</td><td>0.086 (−0.22 to 0.47)</td></tr>
+                    <tr><td>Area-weighted mean δ (median)</td><td>0.075</td></tr>
+                    <tr><td>Mean of pointwise δ intervals (lower – upper)</td><td>−1.37 – 1.56</td></tr>
+                    <tr><td>Area credibly male-biased vs. baseline</td><td>0.37%</td></tr>
+                    <tr><td>Area credibly female-biased vs. baseline</td><td>0.16%</td></tr>
+                    <tr><td>Male events: observed / fitted</td><td>777 / 1,104 (142%)</td></tr>
+                    <tr><td>Female events: observed / fitted</td><td>146 / 212 (145%)</td></tr>
+                </tbody>
+            </table>
+            <p class="table-caption"><strong>Table 2.</strong> Area-weighted city summary of the sex-contrast surface and
+                the fitted-versus-observed count check.</p>
+        </section>
+
+        <section id="methods">
+            <h2>Methodology</h2>
+
+            <h3>1. Data cleaning</h3>
+            <p>
+                Raw georeferenced non-breeding season sightings were read from the "Main data set" sheet and cleaned
+                with <code>janitor</code> and the tidyverse. Column names were snake-cased, whitespace trimmed, and
+                empty strings set to NA. Time strings (including 3-digit values such as 930) were standardized to
+                HH:MM and converted to minutes since midnight, and missing dates were rebuilt from the year, month,
+                and day columns. Sex was assigned from band colour (B = male, R = female). Records were flagged for a
+                day of zero, duplicate record numbers, and duplicate coordinates (alone, with the same date, and with
+                the same date and start time). Rows with a zero day or with the same coordinates on the same date
+                were removed, whereas the same coordinates on different dates were retained as repeat events. An
+                integrity summary and flagged-row table were exported alongside the cleaned data.
+            </p>
+
+            <h3>2. Point pattern and SPDE mesh</h3>
+            <p>
+                Sightings were converted to <code>sf</code> points in NAD83 / UTM Zone 10N (EPSG:26910) and
+                restricted to the Victoria study boundary, with a <code>spatstat</code> window built for the city
+                and the road centreline clipped to the boundary for mapping. Sightings were mapped by sex and year
+                (blue ramp for males, red for females). Repeated sightings at the same coordinate were summed into
+                sex-specific counts so no events were discarded.
+            </p>
+            <p>
+                The triangulation was built with <code>fmesher</code> from the boundary vertices, a 300 m maximum
+                edge (one-fifth of the 1,500 m prior range, based on an approximately 7 km² home range), a 75 m
+                cutoff, a 90 m buffered outer extension, and minimum angles of 28° (inner) and 21° (outer). The
+                script confirms that no observation coincides with a mesh vertex and records vertex and triangle
+                counts, edge-length quantiles, the minimum inner angle, and the edge uniformity ratio.
+            </p>
+
+            <h3>3. Marked LGCP with shared and delta fields</h3>
+            <p>
+                Writing η for the log intensity, the male and female intensities are
+                log λ<sub>m</sub>(s) = μ + ρ/2 + w(s) + δ(s)/2 and
+                log λ<sub>f</sub>(s) = μ − ρ/2 + w(s) − δ(s)/2. Both sexes share the intercept μ and a shared Matérn
+                field w(s), which raises or lowers both intensities together. The scalar fixed effect ρ
+                (Normal prior, precision 0.25) carries the global log sex ratio. Without it, the zero-mean
+                constrained δ field would be forced to absorb the grand male bias and appear male-leaning
+                everywhere. The delta field enters with opposite signs, so it measures only local departures from
+                ρ. Both fields are SPDE Matérn models (α = 2, sum-to-zero constraint) with penalized-complexity
+                priors: range 1,500 m with probability 0.5; σ of 1 for the shared field and 0.5 for delta.
+            </p>
+            <p>
+                The <code>cp</code> (Cox process) family integrates intensity over the whole study polygon, so a
+                list of sightings is not mistaken for a complete set of occupied cells. Event-count weights
+                contribute once per event, while the area integral is counted once. Sex-neutral observer preference is
+                absorbed by μ and w(s), but sex-specific detection or reporting would not cancel and remains an
+                interpretation caveat. WAIC, DIC, and CPO were requested for future model comparison.
+            </p>
+            <div class="code-block">components_v2 &lt;- geometry ~
+    mu_v2(1) +
+    rho_v2(1, model = "linear", mean.linear = 0, prec.linear = 0.25) +
+    w_shared_v2(geometry, model = spde_shared) +
+    delta_v2(geometry, model = spde_delta)
+
+likelihood_male_v2 &lt;- inlabru::bru_obs(
+    family  = "cp",
+    formula = geometry ~ mu_v2 + rho_v2 / 2 + w_shared_v2 + delta_v2 / 2,
+    data = male_points, samplers = study_boundary,
+    domain = list(geometry = mesh), weights = male_count, tag = "male")
+
+likelihood_female_v2 &lt;- inlabru::bru_obs(
+    family  = "cp",
+    formula = geometry ~ mu_v2 - rho_v2 / 2 + w_shared_v2 - delta_v2 / 2,
+    data = female_points, samplers = study_boundary,
+    domain = list(geometry = mesh), weights = female_count, tag = "female")</div>
+
+            <h3>4. Posterior summaries and mesh resolution check</h3>
+            <p>
+                Medians and 95% credible intervals were taken from the INLA marginals for ρ, exp(ρ), μ, and the σ and
+                range of each field, and plotted as marginal densities. Because a 300 m maximum edge is meant to
+                resolve a field correlated over about 1,500 m, any fitted median range at or below 600 m (twice the
+                edge length) is flagged as unreliable. The shared range (760 m) and delta range (1,688 m) both
+                exceeded that limit.
+            </p>
+
+            <h3>5. Prediction surface and city summary</h3>
+            <p>
+                δ was predicted at every mesh vertex inside the boundary from 2,000 posterior samples, giving the
+                posterior mean, 95% interval, and P(δ &gt; 0) and P(δ &lt; 0). One map shows the posterior mean
+                surface (blue for male-leaning, red for female-leaning), and a second shows only vertices whose 95%
+                interval excludes zero, both over the road network. City-wide summaries use <code>fm_int</code>
+                quadrature points weighted by area, with 1,000 posterior samples. The interval for the area-averaged δ
+                comes from <code>generate()</code> joint draws, so it preserves spatial dependence between locations.
+                The credible-area percentages count the area where the pointwise interval excludes zero.
+            </p>
+
+            <h3>6. Diagnostics</h3>
+            <p>
+                <strong>Weight check.</strong> The model was refit with every sighting as its own row and no weights.
+                Fitted counts were 1,091.7 vs. 1,096.4 (male) and 211.4 vs. 212.2 (female), the posterior median of
+                exp(ρ) was 4.7575 vs. 4.7576, and the area-weighted mean δ was 0.091 vs. 0.079. This shows that the
+                weights do not scale the integral and that the roughly 42% overshoot has another cause.
+            </p>
+            <p>
+                <strong>Jensen check.</strong> Integrated counts were compared three ways. The exponentiated mean
+                log-intensity gave 107.4% of observed male and 96.4% of observed female counts. The posterior mean
+                intensity gave 141.7% and 145.6%. The area-weighted mean male inflation ratio, E[exp(η)] / exp(E[η]),
+                was 1.68 and correlated 0.96 with the posterior SD of the linear predictor. Because w(s) enters both
+                sexes identically, this common-mode inflation does not bias δ or ρ, which come from the relative
+                sex patterns. The median intensity is suggested for absolute intensity maps, and the posterior mean
+                for count calibration.
+            </p>
+
+            <h3>7. Is the δ field needed? Model comparison</h3>
+            <p>
+                Two nested models were fit on the same mesh, data, and likelihood: M0 (no sex difference, μ + w) and
+                M1 (constant ratio, μ + w ± ρ/2), and compared with the full model M2. Because WAIC and DIC for
+                <code>cp</code> fits are computed from integration-point pseudo-observations, they are read only as
+                relative comparisons between models that share a mesh, and a DIC drop of more than about 10 is taken
+                as strong support.
+            </p>
+            <table class="stats-table">
+                <thead>
+                    <tr><th>Model</th><th>Description</th><th>DIC</th><th>ΔDIC</th><th>WAIC</th><th>ΔWAIC</th><th>Runtime (s)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>M0</td><td>No sex difference</td><td>16,101</td><td>706</td><td>91,506</td><td>12,274</td><td>76</td></tr>
+                    <tr><td>M1</td><td>Constant ratio ρ</td><td>15,822</td><td>426</td><td>83,848</td><td>4,616</td><td>107</td></tr>
+                    <tr><td>M2</td><td>Full (ρ + δ)</td><td>15,395</td><td>0</td><td>79,232</td><td>0</td><td>736</td></tr>
+                </tbody>
+            </table>
+            <p class="table-caption"><strong>Table 3.</strong> Model comparison from <code>08_model_comparison.R</code>.
+                Differences are relative to the best model, M2.</p>
+
+            <h3>8. Calibration on a regular grid</h3>
+            <p>
+                Because fitted totals exceed observed totals, the useful check is whether the spatial pattern
+                agrees. Fitted expected events and observed events were summed in 316 grid cells of 600 m.
+            </p>
+            <table class="stats-table">
+                <thead>
+                    <tr><th>Sex</th><th>Cells</th><th>Observed total</th><th>Fitted total</th><th>Spearman ρ</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Male</td><td>316</td><td>777</td><td>1,103</td><td>0.82</td></tr>
+                    <tr><td>Female</td><td>316</td><td>146</td><td>213</td><td>0.62</td></tr>
+                </tbody>
+            </table>
+            <p class="table-caption"><strong>Table 4.</strong> Observed vs. fitted events per 600 m grid cell.</p>
+
+            <h3>9. Prior sensitivity</h3>
+            <p>
+                The full model was refit on the same mesh with tighter priors (range 750 m, σ shared 0.5, σ delta
+                0.25) and looser priors (range 3,000 m, σ shared 2, σ delta 1). The mapped δ surface was almost
+                unchanged, with node-level correlations with the baseline of 0.9997 (tight) and 0.9996 (loose). Mesh
+                resolution sensitivity requires a new mesh from stage 01 and was not tested.
+            </p>
+            <table class="stats-table">
+                <thead>
+                    <tr><th>Parameter</th><th>Tight prior</th><th>Baseline</th><th>Loose prior</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>exp(ρ)</td><td>4.75 (3.33–6.71)</td><td>4.76 (3.26–6.84)</td><td>4.76 (3.20–6.98)</td></tr>
+                    <tr><td>σ shared</td><td>1.33 (1.19–1.50)</td><td>1.34 (1.20–1.51)</td><td>1.35 (1.20–1.52)</td></tr>
+                    <tr><td>Range shared (m)</td><td>752 (618–923)</td><td>760 (624–934)</td><td>772 (634–949)</td></tr>
+                    <tr><td>σ delta</td><td>0.86 (0.61–1.18)</td><td>0.90 (0.64–1.24)</td><td>0.92 (0.65–1.28)</td></tr>
+                    <tr><td>Range delta (m)</td><td>1,605 (928–2,866)</td><td>1,688 (972–3,050)</td><td>1,805 (1,043–3,317)</td></tr>
+                    <tr><td>DIC</td><td>15,394</td><td>15,395</td><td>15,388</td></tr>
+                </tbody>
+            </table>
+            <p class="table-caption"><strong>Table 5.</strong> Posterior medians (95% credible intervals) under three
+                prior settings from <code>10_prior_sensitivity.R</code>.</p>
+
+            <h3>10. Spatial block cross-validation (in progress)</h3>
+            <p>
+                Unique coordinates are split into five contiguous spatial blocks with k-means. For each block, the
+                full model (ρ + δ) and the ratio-only model (ρ) are refit without that block's events, while the
+                Cox-process integral still covers the whole study area. Each held-out event is scored by the log
+                probability of its observed sex given its location, plogis(ρ + δ(s)) for the full model versus
+                plogis(ρ) for the ratio-only model. A higher full-model score on held-out blocks would show that δ
+                carries information that transfers across space rather than fitting only the training data. This run
+                is still in progress, so no results are reported yet.
+            </p>
+        </section>
+
+        <section id="figures">
+            <h2>Selected Figures</h2>
+            <div class="figures-grid">
+                <div class="figure-item">
+                    <a href="../images/ssm_mesh_diagnostic.png" data-lightbox="project-figures"
+                        data-title="SPDE mesh with study boundary, buffered mesh domain, and observations.">
+                        <img src="../images/ssm_mesh_diagnostic.png"
+                            alt="SPDE mesh with study boundary, buffered mesh domain, and observations.">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 1.</strong> SPDE mesh with the study boundary, buffered mesh domain, and
+                        observations.
+                    </div>
+                </div>
+
+                <div class="figure-item">
+                    <a href="../images/ssm_hyperparameters_vs_priors.png" data-lightbox="project-figures"
+                        data-title="Posterior versus prior densities for rho and the shared and delta field standard deviation and range.">
+                        <img src="../images/ssm_hyperparameters_vs_priors.png"
+                            alt="Posterior versus prior densities for rho and the shared and delta field standard deviation and range.">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 2.</strong> Posterior versus prior densities for ρ and for the standard
+                        deviation and range of the shared and delta fields.
+                    </div>
+                </div>
+
+                <div class="figure-item">
+                    <a href="../images/ssm_component_decomposition.png" data-lightbox="project-figures"
+                        data-title="Maps of the shared field, the delta field, and male and female median intensity (events per square km).">
+                        <img src="../images/ssm_component_decomposition.png"
+                            alt="Maps of the shared field, the delta field, and male and female median intensity (events per square km).">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 3.</strong> Decomposition of the model into the shared field, the delta field,
+                        and the resulting male and female median intensity (events/km²).
+                    </div>
+                </div>
+
+                <div class="figure-item">
+                    <a href="../images/ssm_observed_on_fitted_intensity.png" data-lightbox="project-figures"
+                        data-title="Observed counts overlaid on the fitted male and female intensity surfaces.">
+                        <img src="../images/ssm_observed_on_fitted_intensity.png"
+                            alt="Observed counts overlaid on the fitted male and female intensity surfaces.">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 4.</strong> Observed counts overlaid on the fitted male and female intensity
+                        surfaces.
+                    </div>
+                </div>
+
+                <div class="figure-item">
+                    <a href="../images/ssm_delta_exceedance_probability.png" data-lightbox="project-figures"
+                        data-title="Map of the posterior probability that delta is greater than zero, indicating local male-leaning bias.">
+                        <img src="../images/ssm_delta_exceedance_probability.png"
+                            alt="Map of the posterior probability that delta is greater than zero, indicating local male-leaning bias.">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 5.</strong> Posterior probability that δ &gt; 0, indicating local male-leaning
+                        bias.
+                    </div>
+                </div>
+
+                <div class="figure-item">
+                    <a href="../images/ssm_delta_credible_mask_v2.png" data-lightbox="project-figures"
+                        data-title="Sex-segregation surface delta shown only where the 95 percent credible interval excludes zero.">
+                        <img src="../images/ssm_delta_credible_mask_v2.png"
+                            alt="Sex-segregation surface delta shown only where the 95 percent credible interval excludes zero.">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 6.</strong> Sex-segregation surface δ(s) shown only where the 95% credible
+                        interval excludes zero.
+                    </div>
+                </div>
+
+                <div class="figure-item">
+                    <a href="../images/ssm_observed_vs_fitted_by_grid.png" data-lightbox="project-figures"
+                        data-title="Observed versus fitted events per 600 m grid cell, by sex, with a 1:1 line.">
+                        <img src="../images/ssm_observed_vs_fitted_by_grid.png"
+                            alt="Observed versus fitted events per 600 m grid cell, by sex, with a 1:1 line.">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 7.</strong> Observed versus fitted events per 600 m grid cell, by sex, with a
+                        1:1 line.
+                    </div>
+                </div>
+
+                <div class="figure-item">
+                    <a href="../images/ssm_jensen_inflation_map_jc.png" data-lightbox="project-figures"
+                        data-title="Spatial map of the ratio of the posterior mean intensity to the exponentiated mean linear predictor.">
+                        <img src="../images/ssm_jensen_inflation_map_jc.png"
+                            alt="Spatial map of the ratio of the posterior mean intensity to the exponentiated mean linear predictor.">
+                    </a>
+                    <div class="figure-caption">
+                        <strong>Figure 8.</strong> Jensen inflation, E[exp(η)] / exp(E[η]), across the study area.
+                    </div>
+                </div>
+            </div>
+            <p class="table-caption">Diagnostic CSVs are also exported for the mesh, hyperparameters, segregation
+                summary, model fit, model comparison, grid calibration, prior sensitivity, and spatial
+                cross-validation.</p>
+        </section>
+
+        <section id="code">
+            <h2>Code &amp; Analysis Files</h2>
+            <div class="script-list">
+                <div class="script-item">
+                    <a href="../Files_for_COHA/00_clean_data.R">00_clean_data.R</a>
+                    <p>Cleans the raw sightings (times, dates, band-colour sex), flags and removes same-day duplicate
+                        coordinates and zero-day records, and exports the cleaned data and integrity diagnostics.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/01_input_clean_pp_mesh.R">01_input_clean_pp_mesh.R</a>
+                    <p>Builds the sex-by-year sighting maps, the SPDE mesh with its diagnostics and plot, the
+                        unique-coordinate sex counts, and the shared and delta SPDE definitions with their PC priors.
+                        Also plots the raw road centreline layer as a check.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/02_model_fit.R">02_model_fit.R</a>
+                    <p>Fits the marked LGCP with inlabru, summarizes and plots the posteriors, flags mesh-resolution
+                        limits, maps the sex-segregation surface and its credible mask, and computes the
+                        area-weighted city summary, fitted-count check, and WAIC/DIC/CPO diagnostics.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/05_weight_check.R">05_weight_check.R</a>
+                    <p>Refits the model with explicitly replicated event rows to verify that <code>cp</code> weights
+                        match replication and do not scale the integrated intensity.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/06_jensen_check.R">06_jensen_check.R</a>
+                    <p>Compares exponentiated-mean, posterior-mean, and posterior-median intensities, quantifies
+                        Jensen inflation against posterior uncertainty, and maps it across the study area.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/08_model_comparison.R">08_model_comparison.R</a>
+                    <p>Fits nested M0 (shared field only) and M1 (constant ratio ρ) models on the same mesh and
+                        compares WAIC and DIC with the full model to test whether the δ field is needed.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/09_component_figures.R">09_component_figures.R</a>
+                    <p>Produces the component decomposition maps, observed points over fitted intensity, the
+                        P(δ &gt; 0) map, posteriors against priors, and a 600 m grid calibration check.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/10_prior_sensitivity.R">10_prior_sensitivity.R</a>
+                    <p>Refits the full model under tighter and looser PC priors and compares the key posteriors and
+                        the δ surface with the baseline fit.</p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/11_spatial_cv.R">11_spatial_cv.R</a>
+                    <p>Five-fold spatial block cross-validation (k-means blocks) that scores held-out events by the
+                        log probability of their observed sex, full model versus ratio-only. <em>Still running; no
+                        results yet.</em></p>
+                </div>
+                <div class="script-item">
+                    <a href="../Files_for_COHA/Important_stats.md">Important_stats.md</a>
+                    <p>Posterior hyperparameter summaries, citywide metrics, model comparison, calibration, and
+                        prior-sensitivity results reported on this page.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools">
+            <h2>Tools &amp; Packages</h2>
+            <div class="tools-row">
+                <span class="tool-pill">R</span>
+                <span class="tool-pill">R-INLA</span>
+                <span class="tool-pill">inlabru</span>
+                <span class="tool-pill">fmesher</span>
+                <span class="tool-pill">sf</span>
+                <span class="tool-pill">spatstat</span>
+                <span class="tool-pill">ggplot2</span>
+                <span class="tool-pill">patchwork</span>
+                <span class="tool-pill">ggspatial</span>
+                <span class="tool-pill">readxl</span>
+                <span class="tool-pill">here</span>
+                <span class="tool-pill">janitor</span>
+                <span class="tool-pill">Tidyverse</span>
+            </div>
+        </section>
+
+        <div class="links-footer">
+            <a href="../Files_for_COHA/02_model_fit.R">📊 View Model Code</a>
+            <a href="https://github.com/sacoleman18-cloud/sacoleman18-cloud.github.io/tree/main/Files_for_COHA">📁 Browse All Files</a>
+        </div>
+    </main>
+</body>
+
+</html>
