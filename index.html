@@ -312,6 +312,10 @@
             text-align: left;
         }
 
+        .bio-text p + p {
+            margin-top: 1rem;
+        }
+
         @media (max-width: 768px) {
             .bio-layout {
                 flex-direction: column;
@@ -682,29 +686,29 @@
             <div class="bio-layout">
                 <img src="images/biophoto.jpg" alt="Me on top of Lassen Peak with Mt. Shasta in the background"
                     class="bio-photo">
-                <p class="bio-text">
-                    I am a wildlife conservationist passionate about transforming complex ecological data into rigorous
+                <div class="bio-text">
+                    <p>I am a wildlife conservationist passionate about transforming complex ecological data into rigorous
                     statistical analyses and understandable visualizations. I completed my Bachelor's of Science in Wildlife 
                     Ecology and Management at the University of Wisconsin-Stevens Point, with two minors in Conservation 
                     Biology and Biology. The bulk of my growth as a scientist came from independent research projects I 
-                    built with amazing teams of people.
+                    built with amazing teams of people.</p>
 
-                    My work spans the quantitative and the field-based. On the analysis side, I have estimated bat habitat 
+                    <p>My work spans the quantitative and the field-based. On the analysis side, I have estimated bat habitat 
                     selection by fitting a negative binomial GAMM to acoustic data from a nested hierarchical structure of 
                     ARU deployments, and I currently support Cooper's hawk spatial selection research by developing plots, 
                     models, and analyses. My toolbox includes R (GAMMs, MaxEnt, inlabru/spatstat for spatial modeling), 
-                    ArcGIS Pro, QGIS, and acoustic analysis software such as Kaleidoscope Pro and BirdNET.
+                    ArcGIS Pro, QGIS, and acoustic analysis software such as Kaleidoscope Pro and BirdNET.</p>
                     
-                    My diverse field experience informs my analytical work, ensuring that my models and interpretations are 
+                   <p> My diverse field experience informs my analytical work, ensuring that my models and interpretations are 
                     grounded in ecological reality. With a background in habitat maintence, bat ARU deployments, and aural 
                     bird surveys, I understand how unpredictable weather, difficult terrain, equipment failures, and other
                     field challenges bring complexities that field conditions and ecological variability introduce to data 
-                    collection and study design.
+                    collection and study design.</p>
 
-                    I aim to contribute meaningful insights that support wildlife conservation and inform management decisions. 
+                    <p>I aim to contribute meaningful insights that support wildlife conservation and inform management decisions. 
                     Outside of research, you'll find me hiking, backpacking, climbing, and photographing every organism I find 
-                    for iNaturalist.
-                </p>
+                    for iNaturalist.</p>
+                </div>
             </div>
         </div>
     </section>
